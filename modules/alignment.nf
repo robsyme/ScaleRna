@@ -57,7 +57,7 @@ process StarSolo {
 	pigz -p $task.cpus Solo.out/${params.starFeature}/raw/$matrixFn
 	pigz -p $task.cpus Solo.out/${params.starFeature}/raw/barcodes.tsv
 	pigz -p $task.cpus Solo.out/${params.starFeature}/raw/features.tsv
-	( [ -n "\${AWS_BATCH_JOB_ID:-}" ] && pgrep -f "samtools" | xargs -r kill ) || true
+	#( [ -n "\${AWS_BATCH_JOB_ID:-}" ] && pgrep -f "samtools" | xargs -r kill ) || true
 	"""
 }
 
